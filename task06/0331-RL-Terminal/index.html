@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D 躲避游戏</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <div id="hud" class="hud hidden">
+          <div class="hud-left">
+            <div class="hud-item">
+              <span class="hud-label">得分</span>
+              <span id="score" class="hud-value">0</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">强度</span>
+              <span id="intensity" class="hud-value">1</span>
+            </div>
+          </div>
+          <div class="hud-center">
+            <div id="hit-indicator" class="hit-indicator hidden"></div>
+          </div>
+          <div class="hud-right">
+            <div class="hud-item">
+              <span class="hud-label">生命</span>
+              <div id="lives" class="lives-container">❤️❤️❤️</div>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">时间</span>
+              <span id="time" class="hud-value">00:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="start-screen" class="screen">
+          <div class="screen-content">
+            <h1 class="game-title">🚀 星际躲避</h1>
+            <p class="game-subtitle">3D 太空障碍挑战</p>
+            
+            <div class="instructions">
+              <h3>🎮 操作说明</h3>
+              <div class="controls-grid">
+                <div class="control-item">
+                  <span class="key">← →</span>
+                  <span>或 A D 左右移动</span>
+                </div>
+                <div class="control-item">
+                  <span class="key">空格</span>
+                  <span>暂停 / 继续</span>
+                </div>
+                <div class="control-item">
+                  <span class="key">R</span>
+                  <span>重新开始</span>
+                </div>
+              </div>
+              <p class="tip">躲避迎面而来的红色障碍物，存活越久得分越高！</p>
+            </div>
+            
+            <div class="button-group">
+              <button id="start-btn" class="btn btn-primary">开始游戏</button>
+              <button id="settings-btn" class="btn btn-secondary">⚙️ 设置</button>
+            </div>
+            
+            <p class="platform-note">⚠️ 本游戏以桌面端为主</p>
+          </div>
+        </div>
+
+        <div id="pause-screen" class="screen hidden">
+          <div class="screen-content">
+            <h2>⏸️ 游戏暂停</h2>
+            <div class="button-group">
+              <button id="resume-btn" class="btn btn-primary">继续游戏</button>
+              <button id="restart-btn" class="btn btn-secondary">重新开始</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="gameover-screen" class="screen hidden">
+          <div class="screen-content">
+            <h2>💥 游戏结束</h2>
+            <div class="stats">
+              <div class="stat-item">
+                <span class="stat-label">最终得分</span>
+                <span id="final-score" class="stat-value">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">存活时间</span>
+                <span id="final-time" class="stat-value">00:00</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">到达强度</span>
+                <span id="final-intensity" class="stat-value">1</span>
+              </div>
+            </div>
+            <div class="button-group">
+              <button id="replay-btn" class="btn btn-primary">再来一局</button>
+              <button id="title-btn" class="btn btn-secondary">返回标题</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="settings-screen" class="screen hidden">
+          <div class="screen-content">
+            <h2>⚙️ 游戏设置</h2>
+            <div class="settings-list">
+              <div class="setting-item">
+                <label class="setting-label">
+                  <input type="checkbox" id="reduce-effects" />
+                  <span>减少界面与镜头动效</span>
+                </label>
+                <p class="setting-desc">禁用屏幕震动等动效</p>
+              </div>
+              <div class="setting-item">
+                <label class="setting-label">
+                  <input type="checkbox" id="show-hit-hud" checked />
+                  <span>显示受击时 HUD 提示</span>
+                </label>
+                <p class="setting-desc">受击时屏幕闪红提示</p>
+              </div>
+            </div>
+            <button id="close-settings-btn" class="btn btn-primary">返回</button>
+          </div>
+        </div>
+
+        <div id="controls-hint" class="controls-hint hidden">
+          <span>← → / A D 移动 | 空格 暂停 | R 重开</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
