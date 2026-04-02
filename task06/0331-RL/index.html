@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D 躲避游戏</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="hud-item">
+          <span class="hud-label">得分</span>
+          <span id="score" class="hud-value">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">时间</span>
+          <span id="time" class="hud-value">0.0s</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">强度</span>
+          <span id="level" class="hud-value">1</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div id="lives" class="lives"></div>
+      </div>
+      <div id="hit-indicator" class="hit-indicator hidden"></div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div class="overlay-content">
+        <h1 class="game-title">🚀 星际躲避</h1>
+        <p class="game-subtitle">3D 太空跑酷</p>
+        
+        <div class="instructions">
+          <h3>操作说明</h3>
+          <div class="key-row">
+            <span class="key">←</span>
+            <span class="key">→</span>
+            <span class="key">A</span>
+            <span class="key">D</span>
+            <span class="key-desc">左右移动</span>
+          </div>
+          <div class="key-row">
+            <span class="key">空格</span>
+            <span class="key-desc">暂停 / 继续</span>
+          </div>
+          <div class="key-row">
+            <span class="key">R</span>
+            <span class="key-desc">重新开始</span>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button id="start-btn" class="btn btn-primary">开始游戏</button>
+          <button id="settings-btn" class="btn btn-secondary">设置</button>
+        </div>
+        
+        <p class="note">* 本游戏以桌面端体验为佳</p>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="overlay hidden">
+      <div class="overlay-content">
+        <h2>⏸️ 游戏暂停</h2>
+        <div class="button-group">
+          <button id="resume-btn" class="btn btn-primary">继续游戏</button>
+          <button id="restart-btn" class="btn btn-secondary">重新开始</button>
+          <button id="pause-settings-btn" class="btn btn-secondary">设置</button>
+          <button id="back-to-title-btn" class="btn btn-tertiary">返回标题</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameover-screen" class="overlay hidden">
+      <div class="overlay-content">
+        <h2>💥 游戏结束</h2>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-label">最终得分</span>
+            <span id="final-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">存活时间</span>
+            <span id="final-time" class="stat-value">0.0s</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">到达强度</span>
+            <span id="final-level" class="stat-value">1</span>
+          </div>
+        </div>
+        <div class="button-group">
+          <button id="play-again-btn" class="btn btn-primary">再来一局</button>
+          <button id="back-to-title-2-btn" class="btn btn-secondary">返回标题</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings-screen" class="overlay hidden">
+      <div class="overlay-content">
+        <h2>⚙️ 设置</h2>
+        <div class="settings-list">
+          <div class="setting-item">
+            <label class="switch">
+              <input type="checkbox" id="reduce-effects">
+              <span class="slider"></span>
+            </label>
+            <span class="setting-label">减少界面与镜头动效</span>
+          </div>
+          <div class="setting-item">
+            <label class="switch">
+              <input type="checkbox" id="show-hit">
+              <span class="slider"></span>
+            </label>
+            <span class="setting-label">显示受击时的 HUD 提示</span>
+          </div>
+        </div>
+        <button id="close-settings-btn" class="btn btn-primary">确认</button>
+      </div>
+    </div>
+
+    <div id="controls-hint" class="controls-hint hidden">
+      ← A / D → 移动 &nbsp;|&nbsp; 空格 暂停 &nbsp;|&nbsp; R 重开
+    </div>
+  </div>
+
+  <script type="module" src="src/main.ts"></script>
+</body>
+</html>
