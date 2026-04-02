@@ -1,0 +1,26 @@
+name: package
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  wheel-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install build
+        run: pip install build
+      - name: Build distributions
+        run: python -m build
+      - name: Install wheel only
+        run: pip install dist/*.whl
+      - name: Console check subcommand
+        run: incident check
+      - name: Module summary dry-run
+        run: python -m incident_cli summary --dry-run
