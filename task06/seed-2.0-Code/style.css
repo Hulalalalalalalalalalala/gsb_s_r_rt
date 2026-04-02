@@ -1,0 +1,209 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  background: #000;
+}
+
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  pointer-events: none;
+}
+
+.hud-item {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.hud-label {
+  color: #aaa;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.hud-value {
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#hit-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 0, 0, 0.3);
+  pointer-events: none;
+  animation: hitFlash 0.3s ease-out;
+}
+
+@keyframes hitFlash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  gap: 30px;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+.screen h1 {
+  font-size: 48px;
+  text-shadow: 0 0 20px rgba(100, 200, 255, 0.5);
+}
+
+.instructions {
+  background: rgba(50, 50, 50, 0.8);
+  padding: 20px 40px;
+  border-radius: 15px;
+  max-width: 500px;
+}
+
+.instructions h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #64c8ff;
+}
+
+.instructions p {
+  margin: 8px 0;
+  font-size: 16px;
+  color: #ddd;
+}
+
+.stats {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stat-item {
+  background: rgba(50, 50, 50, 0.8);
+  padding: 20px 30px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-label {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.stat-value {
+  color: #64c8ff;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.btn {
+  padding: 15px 40px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: rgba(80, 80, 80, 0.9);
+  color: #fff;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  background: rgba(100, 100, 100, 1);
+  transform: scale(1.05);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #000;
+  font-weight: bold;
+}
+
+.btn.primary:hover {
+  background: linear-gradient(135deg, #6fdcff 0%, #33f5ff 100%);
+}
+
+.settings-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  font-size: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.settings-toggle:hover {
+  background: rgba(50, 50, 50, 0.8);
+  transform: rotate(45deg);
+}
+
+.settings-item {
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+.settings-item input {
+  margin-right: 10px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.settings-item label {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
